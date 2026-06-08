@@ -1,7 +1,5 @@
-import FormRenderer from "./FormRenderer";
-import TableRenderer from "./TableRenderer";
-import DashboardRenderer from "./DashboardRenderer";
-
+import { componentRegistry } from "./componentRegistry";
+import ErrorCard from "./ErrorCard";
 type Field = {
   label: string;
   type: string;
@@ -11,6 +9,8 @@ type ComponentData = {
   type: string;
   title?: string;
   fields?: Field[];
+  columns?: string[];
+  rows?: string[][];
 };
 
 type Props = {
@@ -20,33 +20,25 @@ type Props = {
 export default function ComponentRenderer({
   component,
 }: Props) {
-  switch (component.type) {
-    case "form":
-      return (
-        <FormRenderer
-          title={component.title || "Untitled Form"}
-          fields={component.fields || []}
-        />
-      );
+  const Component =
+    componentRegistry[
+      component.type as keyof typeof componentRegistry
+    ];
 
-    case "table":
-      return (
-        <TableRenderer
-          title={component.title || "Untitled Table"}
-        />
-      );
-      case "dashboard":
+ if (!Component) {
   return (
-    <DashboardRenderer
-      title={component.title || "Dashboard"}
+    <ErrorCard
+      message={`Unsupported Component: ${component.type}`}
     />
   );
+}
 
-    default:
-      return (
-        <div className="border border-red-300 bg-red-50 rounded-lg p-4">
-          Unsupported Component: {component.type}
-        </div>
-      );
-  }
+  return (
+    <Component
+      title={component.title || "Untitled Component"}
+      fields={component.fields}
+      columns={component.columns}
+      rows={component.rows}
+    />
+  );
 }

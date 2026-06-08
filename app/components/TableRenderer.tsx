@@ -1,48 +1,54 @@
 type TableRendererProps = {
   title: string;
+  columns?: string[];
+  rows?: string[][];
 };
 
 export default function TableRenderer({
   title,
+  columns = [],
+  rows = [],
 }: TableRendererProps) {
   return (
-    <div className="border rounded-lg p-4 mb-4">
-      <h3 className="text-xl font-semibold mb-4">
+    <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-md mb-4">
+      <h3 className="text-2xl font-bold text-gray-800 mb-5">
         {title}
       </h3>
 
-      <table className="w-full border-collapse border">
-        <thead>
-          <tr>
-            <th className="border p-2 text-left">
-              Name
-            </th>
-            <th className="border p-2 text-left">
-              Email
-            </th>
-          </tr>
-        </thead>
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse overflow-hidden rounded-xl">
+          <thead>
+            <tr className="bg-slate-100">
+              {columns.map((column, index) => (
+                <th
+                  key={index}
+                  className="p-3 text-left font-semibold text-gray-800 border-b"
+                >
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
 
-        <tbody>
-          <tr>
-            <td className="border p-2">
-              John
-            </td>
-            <td className="border p-2">
-              john@example.com
-            </td>
-          </tr>
-
-          <tr>
-            <td className="border p-2">
-              Sarah
-            </td>
-            <td className="border p-2">
-              sarah@example.com
-            </td>
-          </tr>
-        </tbody>
-      </table>
+          <tbody>
+            {rows.map((row, rowIndex) => (
+              <tr
+                key={rowIndex}
+                className="hover:bg-slate-50 transition"
+              >
+                {row.map((cell, cellIndex) => (
+                  <td
+                    key={cellIndex}
+                    className="p-3 border-b text-gray-700"
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

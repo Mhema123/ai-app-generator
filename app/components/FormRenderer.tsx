@@ -13,21 +13,22 @@ export default function FormRenderer({
   fields = [],
 }: FormRendererProps) {
   return (
-    <div className="border rounded-lg p-4 mb-4">
-      <h3 className="text-xl font-semibold mb-4">
+    <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-md mb-4">
+      <h3 className="text-2xl font-bold text-gray-800 mb-5">
         {title}
       </h3>
 
       <div className="space-y-4">
         {fields.map((field, index) => (
           <div key={index}>
-            <label className="block mb-1">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               {field.label}
             </label>
 
             <input
               type={field.type}
-              className="w-full border rounded-lg p-2"
+              placeholder={`Enter ${field.label}`}
+              className="w-full border border-gray-300 rounded-xl p-3 text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
           </div>
         ))}
